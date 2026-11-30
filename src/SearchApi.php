@@ -154,7 +154,7 @@ class SearchApi
     public function autocomplete(string $query, array $taxonomyNames, ?string $lang = null, ?int $size = null, ?int $fuzziness = null, ?string $indexId = null): AutocompleteResult
     {
         if (empty($query) || empty($taxonomyNames)) {
-            throw new InvalidParameterException('query ans taxonomyNames must be provided');
+            throw new InvalidParameterException('query and taxonomyNames must be provided');
         }
         /** @var string[] $parameters */
         $parameters = [

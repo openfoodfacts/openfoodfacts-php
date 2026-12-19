@@ -28,6 +28,7 @@ use Psr\SimpleCache\InvalidArgumentException;
  * @method getPurchase_places() Collection
  * @method getPackaging_codes() Collection
  * @method getEntry_dates() Collection
+ * @method Collection getNutrition_grade()
  */
 class Api
 {
@@ -225,6 +226,8 @@ class Api
                 $facet = 'packager-codes';
             } elseif ($facet === 'entry_dates') {
                 $facet = 'entry-dates';
+            } elseif ($facet === 'nutrition_grade') {
+                $facet = 'facets/nutrition-grades';
             }
 
             $url = $this->buildUrl(null, $facet, []);

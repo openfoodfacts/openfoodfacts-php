@@ -152,7 +152,7 @@ Ces méthodes reposent sur l'ancien moteur (`cgi/search.pl` et les URL de facett
 
 ### Export de données — `downloadData()`
 
-Télécharge un dump complet de la base vers un fichier local : `$api->downloadData('/tmp/dump.tar.gz', 'mongodb')` (types : `mongodb`, `csv`, `rdf`). Attention : plusieurs dizaines de Go pour le dump MongoDB.
+Télécharge un dump complet de la base vers un fichier local : `$api->downloadData('/tmp/dump.gz', 'mongodb')` (types : `mongodb`, `csv`, `rdf`). Attention : plusieurs dizaines de Go pour le dump MongoDB.
 
 ### Serveur de test — `activeTestMode()`
 

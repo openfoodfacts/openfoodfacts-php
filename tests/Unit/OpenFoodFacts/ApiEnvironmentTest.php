@@ -56,6 +56,27 @@ class ApiEnvironmentTest extends TestCase
         new Api('Unit test', 'unknown'); // NOSONAR: Construction is expected to throw; no object can be used.
     }
 
+    public function testDownloadDataUsesThePublishedMongoDumpFilename(): void
+    {
+        $history = [];
+        $stack = HandlerStack::create(new MockHandler([new Response(200, [], 'dump bytes')]));
+        $stack->push(Middleware::history($history));
+        $api = new Api('Unit test', 'food', 'fr', null, new Client(['handler' => $stack]));
+        $destination = tempnam(sys_get_temp_dir(), 'off-dump-');
+        $this->assertIsString($destination);
+
+        try {
+            $this->assertTrue($api->downloadData($destination));
+            $this->assertSame(
+                'https://fr.openfoodfacts.org/data/openfoodfacts-mongodbdump.gz',
+                (string) $history[0]['request']->getUri()
+            );
+            $this->assertSame('dump bytes', file_get_contents($destination));
+        } finally {
+            unlink($destination);
+        }
+    }
+
     public static function readMethods(): array
     {
         return [

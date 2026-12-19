@@ -14,6 +14,7 @@ La branche de développement utilise l'**API v3.6** (schéma produit 1004) pour 
   - [Lire un produit — `getProduct()`](#lire-un-produit--getproduct)
   - [Écrire un produit — `updateProduct()`](#écrire-un-produit--updateproduct)
   - [Uploader une image — `uploadImage()`](#uploader-une-image--uploadimage)
+  - [Extraire les ingrédients d'une image — `extractIngredients()`](#extraire-les-ingrédients-dune-image--extractingredients)
   - [Facettes — `getBrands()`, `getCategories()`, …](#facettes--getbrands-getcategories-)
   - [Recherche legacy — `search()` et `getByFacets()`](#recherche-legacy--search-et-getbyfacets)
   - [Export de données — `downloadData()`](#export-de-données--downloaddata)
@@ -128,6 +129,21 @@ $result = $api->uploadImage('3057640385148', '', '/chemin/photo.jpg');
 ```
 
 Champs de sélection valides : `front`, `ingredients`, `nutrition`, `packaging`. Formats : JPEG, PNG, GIF, HEIC. Limite du SDK : 10 Mio avant encodage (`Api::MAX_IMAGE_SIZE`). Les fichiers trop volumineux, vides ou non réguliers sont rejetés localement ; la lecture est bornée avant l’encodage base64. Fonctionne pour tous les flavors.
+
+### Extraire les ingrédients d'une image — `extractIngredients()`
+
+Extrayez le texte d'une image d'ingrédients déjà associée au produit, en indiquant un code de langue de deux lettres minuscules :
+
+```php
+$result = $api->extractIngredients('3057640385148', 'fr');
+if (($result['status'] ?? null) === 0) {
+    echo $result['ingredients_text_from_image'];
+} else {
+    echo $result['error'] ?? "L'extraction des ingrédients a échoué.";
+}
+```
+
+Le moteur OCR par défaut est `google_cloud_vision`. Passez `'tesseract'` en troisième argument pour changer de moteur. La réponse contient aussi les erreurs fonctionnelles, par exemple si l'image est indisponible (`status: 1`). L'extraction ne nécessite pas de compte contributeur et n'enregistre pas le texte. Appelez `activeTestMode()` au préalable pour utiliser le serveur de test.
 
 ### Facettes — `getBrands()`, `getCategories()`, …
 

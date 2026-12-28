@@ -152,7 +152,7 @@ These methods rely on the old engine (`cgi/search.pl` and the website facet URLs
 
 ### Data exports — `downloadData()`
 
-Downloads a full database dump to a local file: `$api->downloadData('/tmp/dump.tar.gz', 'mongodb')` (types: `mongodb`, `csv`, `rdf`). Beware: the MongoDB dump weighs tens of GB.
+Downloads a full database dump to a local file: `$api->downloadData('/tmp/dump.gz', 'mongodb')` (types: `mongodb`, `csv`, `rdf`). Beware: the MongoDB dump weighs tens of GB.
 
 ### Test server — `activeTestMode()`
 

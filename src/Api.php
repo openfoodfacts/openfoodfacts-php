@@ -134,7 +134,7 @@ class Api
      * @var array
      */
     private const FILE_TYPE_MAP = [
-        'mongodb'   => 'openfoodfacts-mongodbdump.tar.gz',
+        'mongodb'   => 'openfoodfacts-mongodbdump.gz',
         'csv'       => 'en.openfoodfacts.org.products.csv',
         'rdf'       => 'en.openfoodfacts.org.products.rdf'
     ];

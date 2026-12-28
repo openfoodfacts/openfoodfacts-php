@@ -8,7 +8,7 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'shivammathur/setup-php@2.40.0'
+        - 'shivammathur/setup-php@2.41.0'
         - 'symfonycorp/security-checker-action@v5'
     '.github/workflows/github-projects.yml':
         - 'actions/add-to-project@main'
@@ -49,9 +49,9 @@ dependencies:
         commit: 'sha1-3fdaf1c8b3f8e5b0f88753d9cb3c9c779370b3ef'
         owner_id: 580888
         repo_id: 172572552
-    'shivammathur/setup-php@2.40.0':
-        ref: '2.40.0'
-        commit: 'sha1-eb7c497e18156a6bbabfef1d3a82760b9eda3962'
+    'shivammathur/setup-php@2.41.0':
+        ref: '2.41.0'
+        commit: 'sha1-c91f2a269170e088f7ac26baf75b2ed61772ce8a'
         owner_id: 1571086
         repo_id: 206578964
     'symfonycorp/security-checker-action@v5':

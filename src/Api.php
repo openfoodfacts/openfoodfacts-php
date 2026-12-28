@@ -482,6 +482,35 @@ class Api
     }
 
     /**
+     * Extract ingredient text from an existing product image without saving it.
+     *
+     * @param string $barcode the barcode of the product
+     * @param string $language two-letter lowercase language code of the ingredient image
+     * @param string $ocrEngine google_cloud_vision or tesseract
+     * @return array the API response, including status and any OCR text or error
+     * @throws InvalidBarcodeException
+     * @throws InvalidParameterException
+     * @throws BadRequestException on HTTP or JSON decoding errors
+     */
+    public function extractIngredients(string $barcode, string $language, string $ocrEngine = 'google_cloud_vision'): array
+    {
+        self::assertValidBarcode($barcode);
+        if (preg_match('/\A[a-z]{2}\z/', $language) !== 1) {
+            throw new InvalidParameterException('Language must be a two-letter lowercase code');
+        }
+        if (!in_array($ocrEngine, ['google_cloud_vision', 'tesseract'], true)) {
+            throw new InvalidParameterException('OCR engine must be google_cloud_vision or tesseract');
+        }
+
+        return $this->fetchPost($this->geoUrl . '/cgi/ingredients.pl', [
+            'code'          => $barcode,
+            'process_image' => 1,
+            'id'            => 'ingredients_' . $language,
+            'ocr_engine'    => $ocrEngine,
+        ]);
+    }
+
+    /**
      * A search function
      * @param string $search a search term (fulltext)
      * @param integer $page Number of the page

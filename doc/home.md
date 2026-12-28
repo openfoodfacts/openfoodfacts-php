@@ -14,6 +14,7 @@ The development branch uses **API v3.6** (product schema 1004) for product reads
   - [Reading a product — `getProduct()`](#reading-a-product--getproduct)
   - [Writing a product — `updateProduct()`](#writing-a-product--updateproduct)
   - [Uploading an image — `uploadImage()`](#uploading-an-image--uploadimage)
+  - [Extracting ingredients from an image — `extractIngredients()`](#extracting-ingredients-from-an-image--extractingredients)
   - [Facets — `getBrands()`, `getCategories()`, …](#facets--getbrands-getcategories-)
   - [Legacy search — `search()` and `getByFacets()`](#legacy-search--search-and-getbyfacets)
   - [Data exports — `downloadData()`](#data-exports--downloaddata)
@@ -128,6 +129,21 @@ $result = $api->uploadImage('3057640385148', '', '/path/photo.jpg');
 ```
 
 Valid selection fields: `front`, `ingredients`, `nutrition`, `packaging`. Formats: JPEG, PNG, GIF, HEIC. SDK limit: 10 MiB before encoding (`Api::MAX_IMAGE_SIZE`). Oversized, empty or non-regular files are rejected locally; reads are bounded before base64 encoding. Works for all flavors.
+
+### Extracting ingredients from an image — `extractIngredients()`
+
+Extract text from the product's existing ingredient image for a two-letter lowercase language code:
+
+```php
+$result = $api->extractIngredients('3057640385148', 'fr');
+if (($result['status'] ?? null) === 0) {
+    echo $result['ingredients_text_from_image'];
+} else {
+    echo $result['error'] ?? 'Ingredient extraction failed.';
+}
+```
+
+The default OCR engine is `google_cloud_vision`; pass `'tesseract'` as the third argument to switch engines. The response includes functional failures such as a missing image (`status: 1`). Extraction requires no contributor account and does not save the text. Call `activeTestMode()` first to use staging.
 
 ### Facets — `getBrands()`, `getCategories()`, …
 
